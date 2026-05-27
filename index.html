@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-UKS - Portal Rekap Skrining Kesehatan Sekolah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2e7d32; /* Hijau Kesehatan */
+            --secondary-color: #4caf50;
+            --excel-color: #107c41; /* Hijau Khas Excel/Sheets */
+            --drive-color: #1a73e8; /* Biru Google Drive */
+            --bg-light: #f4f6f9;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-area h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* Hero Banner */
+        .welcome-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .welcome-section h2 {
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .welcome-section p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: -1.5rem auto 2rem auto;
+            padding: 0 1.5rem;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Quick Link Google Drive Utama */
+        .main-drive-box {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid var(--drive-color);
+        }
+
+        .drive-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .drive-icon-large {
+            font-size: 2.5rem;
+            color: var(--drive-color);
+        }
+
+        .drive-text h3 {
+            font-size: 1.1rem;
+            color: #222;
+        }
+
+        .drive-text p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .btn-drive {
+            background-color: var(--drive-color);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .btn-drive:hover {
+            background-color: #1557b0;
+        }
+
+        /* Section Judul Sekolah */
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Grid Link Sekolah */
+        .school-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .school-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            border: 1px solid #eef0f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .school-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .school-details h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .school-details p {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        /* Tombol Link Ke Spreadsheet */
+        .btn-sheet {
+            background-color: #e6f4ea;
+            color: var(--excel-color);
+            padding: 0.7rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid #ceead6;
+            transition: all 0.2s;
+        }
+
+        .btn-sheet:hover {
+            background-color: var(--excel-color);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #bbb;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 768px) {
+            .main-drive-box {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .btn-drive {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-area">
+            <i class="fa-solid fa-heart-pulse fa-lg"></i>
+            <h1>e-UKS Portal</h1>
+        </div>
+        <div class="logo-area" style="font-size: 0.85rem; opacity: 0.9;">
+            <span><i class="fa-solid fa-calendar-day"></i> Tahun Ajaran 2026/2027</span>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="welcome-section">
+        <h2>Rekapitulasi Data Skrining Kesehatan</h2>
+        <p>Pilih sekolah di bawah untuk langsung membuka Lembar Rekapitulasi (Google Sheets) masing-masing.</p>
+    </section>
+
+    <!-- Konten Utama -->
+    <main>
+        
+        <!-- Akses Utama Folder Google Drive Wilayah -->
+        <div class="main-drive-box">
+            <div class="drive-info">
+                <div class="drive-icon-large">
+                    <i class="fa-brands fa-google-drive"></i>
+                </div>
+                <div class="drive-text">
+                    <h3>Pusat Data Master Google Drive</h3>
+                    <p>Akses folder utama yang berisi seluruh arsip, dokumen panduan, dan master form skrining.</p>
+                </div>
+            </div>
+            <!-- GANTI href DENGAN LINK FOLDER GOOGLE DRIVE UTAMA ANDA -->
+            <a href="https://drive.google.com/" target="_blank" class="btn-drive">
+                <i class="fa-solid fa-folder-open"></i> Buka Folder Utama
+            </a>
+        </div>
+
+        <!-- Daftar Sekolah Binaan -->
+        <div class="section-title">
+            <i class="fa-solid fa-school"></i>
+            <span>Daftar Sekolah / Google Spreadsheet Rekap</span>
+        </div>
+
+        <div class="school-grid">
+            
+            <!-- Sekolah 1 -->
+            <div class="school-card">
+                <div class="school-details">
+                    <h4>SMK Negeri 1 Pasirian</h4>
+                    <p>Status: Integrasi Program Dewi Srikandi & Skrining Umum</p>
+                </div>
+                <!-- GANTI href DENGAN LINK GOOGLE SHEETS SEKOLAH INI -->
+                <a href="https://docs.google.com/spreadsheets/" target="_blank" class="btn-sheet">
+                    <i class="fa-solid fa-file-excel"></i> Buka Rekap Spreadsheet
+                </a>
+            </div>
+
+            <!-- Sekolah 2 -->
+            <div class="school-card">
+                <div class="school-details">
+                    <h4>SMP Negeri 1 Pasirian</h4>
+                    <p>Status: Pemeriksaan Berkala Semester Ganjil</p>
+                </div>
+                <!-- GANTI href DENGAN LINK GOOGLE SHEETS SEKOLAH INI -->
+                <a href="https://docs.google.com/spreadsheets/" target="_blank" class="btn-sheet">
+                    <i class="fa-solid fa-file-excel"></i> Buka Rekap Spreadsheet
+                </a>
+            </div>
+
+            <!-- Sekolah 3 -->
+            <div class="school-card">
+                <div class="school-details">
+                    <h4>SMP Negeri 2 Pasirian</h4>
+                    <p>Status: Pemeriksaan Berkala Semester Ganjil</p>
+                </div>
+                <!-- GANTI href DENGAN LINK GOOGLE SHEETS SEKOLAH INI -->
+                <a href="https://docs.google.com/spreadsheets/" target="_blank" class="btn-sheet">
+                    <i class="fa-solid fa-file-excel"></i> Buka Rekap Spreadsheet
+                </a>
+            </div>
+
+            <!-- Sekolah 4 -->
+            <div class="school-card">
+                <div class="school-details">
+                    <h4>SD Negeri 1 Pasirian</h4>
+                    <p>Status: Skrining Khusus Kelas 1 Baru (BIAS)</p>
+                </div>
+                <!-- GANTI href DENGAN LINK GOOGLE SHEETS SEKOLAH INI -->
+                <a href="https://docs.google.com/spreadsheets/" target="_blank" class="btn-sheet">
+                    <i class="fa-solid fa-file-excel"></i> Buka Rekap Spreadsheet
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 e-UKS Portal - Wilayah Kerja Puskesmas Pasirian. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
